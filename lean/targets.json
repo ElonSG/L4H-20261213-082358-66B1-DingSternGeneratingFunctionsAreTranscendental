@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b5a84b76ea3db7e453e4b20bb74025322b07657fdc2139f3dd318a7721ef339e",
-      "source": {
-        "revision": "f0de2a7d9c3c609012939458b4534f12564d89ce",
-        "path": "README.md",
-        "sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1",
-        "authors": [
-          "Yubo Ding"
-        ],
-        "locator": "Section Thirteen, Question Five, the transcendence clause on page forty-two. 第十三节第四十二页，第五问的超越性子问。",
-        "prior_credit": "Yubo Ding defined these Stern-type sequences and posed the transcendence question in the cited preprint. Yubo Ding 在所引预印本中定义了这些 Stern 型序列，并提出了超越性问题。"
-      },
       "reading": {
         "en": {
           "statement": "For each integer $m\\ge 2$, let $a_m$ be the indicator Stern sequence. Let $b_2$ be the dual mod-two Stern sequence and $s_{\\mathrm{TM}}$ the Thue–Morse-coupled Stern sequence. Use the recurrences below to define their ordinary generating functions.\n\n$$\nA_m(x)=\\sum_{n\\ge 0}a_m(n)x^n,\\qquad\nB_2(x)=\\sum_{n\\ge 0}b_2(n)x^n,\\qquad\nS_{\\mathrm{TM}}(x)=\\sum_{n\\ge 0}s_{\\mathrm{TM}}(n)x^n.\n$$\n\nEstablish that $A_m(x)$ for every integer $m\\ge 2$, $B_2(x)$, and $S_{\\mathrm{TM}}(x)$ are each transcendental over $\\mathbb{Q}(x)$.",
@@ -35,7 +23,43 @@
           "title": "Yubo Ding 的指示型与 Thue–Morse 耦合型 Stern 序列生成函数的超越性",
           "value": "确定指示型 Stern 序列全族及另外两条指定序列的生成函数分别在有理函数域上的代数性质。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Indices zero and one are fixed by initialization. Recurrences apply starting at half index one. The parity offsets take the values zero and one, and the indicator family includes modulus two.",
+        "correspondence": {
+          "conclusion": "Each designated ordinary generating function is individually transcendental over the field of rational functions with rational coefficients.",
+          "correspondence": "The Lean conjunction treats three sequence obligations. It casts terms to rational coefficients and evaluates each nonzero bivariate rational polynomial at the formal variable and the designated generating series.",
+          "definitions": "Equation Ten dot One defines the indicator family. Equations Eleven dot Two and Eleven dot Three define the dual mod-two and Thue–Morse-coupled sequences.",
+          "hypotheses": "The sequences have nonnegative integer values, the prescribed zero and one initial values, and the stated even and odd recurrences at every positive half index.",
+          "reviewer": "site-review-gaBdPSJOb8y_GPAPWBI33cP4lPfEHNr1fZ0GiEb0oP0",
+          "scope": "The frozen proposition covers the transcendence clause of Question Five. The same question separately asks for minimal Mahler equations and algebraic independence relative to the classical Stern generating function.",
+          "source_statement": "In Section Thirteen, Question Five, on page forty-two, Ding requests transcendence over the rational function field for the indicator family and the two specified companion generating functions."
+        },
+        "dependencies": "The target imports Mathlib and uses its standard natural number, rational number, polynomial and formal power series definitions. The original paper determines the recurrences and the requested transcendence.",
+        "domains": "Moduli are integers of at least two, represented naturally in Lean. Indices and original sequence values are nonnegative integers. The generating series and polynomial tests use rational coefficients.",
+        "evidence": {
+          "audit_sha256": "5030ff34971437e528796abcbd32eee06843c4120c54fb69fdcd0af6671bfabc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "86349db48a25e27e261e41f9eeb7e0a813b827431a2a282a65dc930e9c716e43"
+        },
+        "nonvacuity": "At a positive half index the even rule reads the half index and the odd rule reads at most its successor. Both reads are strictly earlier than the term being defined, giving existence and uniqueness from the initial pair.",
+        "preparer": "site-publication-f0de2a7d9c3c609012939458b4534f12564d89ce",
+        "reviewer": "site-review-gaBdPSJOb8y_GPAPWBI33cP4lPfEHNr1fZ0GiEb0oP0",
+        "source_sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1",
+        "target_digest": "b5a84b76ea3db7e453e4b20bb74025322b07657fdc2139f3dd318a7721ef339e"
+      },
+      "source": {
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section Thirteen, Question Five, the transcendence clause on page forty-two. 第十三节第四十二页，第五问的超越性子问。",
+        "path": "README.md",
+        "prior_credit": "Yubo Ding defined these Stern-type sequences and posed the transcendence question in the cited preprint. Yubo Ding 在所引预印本中定义了这些 Stern 型序列，并提出了超越性问题。",
+        "revision": "f0de2a7d9c3c609012939458b4534f12564d89ce",
+        "sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1"
+      },
+      "state": "ready",
+      "target_digest": "b5a84b76ea3db7e453e4b20bb74025322b07657fdc2139f3dd318a7721ef339e"
     }
   }
 }
