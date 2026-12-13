@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-082358-66B1-DingSternGeneratingFunctionsAreTranscendental",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b5a84b76ea3db7e453e4b20bb74025322b07657fdc2139f3dd318a7721ef339e",
+      "source": {
+        "revision": "f0de2a7d9c3c609012939458b4534f12564d89ce",
+        "path": "README.md",
+        "sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1",
+        "authors": [
+          "Yubo Ding"
+        ],
+        "locator": "Section Thirteen, Question Five, the transcendence clause on page forty-two. 第十三节第四十二页，第五问的超越性子问。",
+        "prior_credit": "Yubo Ding defined these Stern-type sequences and posed the transcendence question in the cited preprint. Yubo Ding 在所引预印本中定义了这些 Stern 型序列，并提出了超越性问题。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $m\\ge 2$, let $a_m$ be the indicator Stern sequence. Let $b_2$ be the dual mod-two Stern sequence and $s_{\\mathrm{TM}}$ the Thue–Morse-coupled Stern sequence. Use the recurrences below to define their ordinary generating functions.\n\n$$\nA_m(x)=\\sum_{n\\ge 0}a_m(n)x^n,\\qquad\nB_2(x)=\\sum_{n\\ge 0}b_2(n)x^n,\\qquad\nS_{\\mathrm{TM}}(x)=\\sum_{n\\ge 0}s_{\\mathrm{TM}}(n)x^n.\n$$\n\nEstablish that $A_m(x)$ for every integer $m\\ge 2$, $B_2(x)$, and $S_{\\mathrm{TM}}(x)$ are each transcendental over $\\mathbb{Q}(x)$.",
+          "title": "Transcendence of Ding’s indicator and Thue–Morse-coupled Stern generating functions",
+          "value": "Settles the individual algebraic status, over the rational function field, of the generating functions of the full indicator Stern family and both fixed companion sequences."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 2$，令 $a_m$ 为指示型 Stern 序列。令 $b_2$ 为模二对偶 Stern 序列，$s_{\\mathrm{TM}}$ 为 Thue–Morse 耦合 Stern 序列。按下列递推式定义它们的普通生成函数。\n\n$$\nA_m(x)=\\sum_{n\\ge 0}a_m(n)x^n,\\qquad\nB_2(x)=\\sum_{n\\ge 0}b_2(n)x^n,\\qquad\nS_{\\mathrm{TM}}(x)=\\sum_{n\\ge 0}s_{\\mathrm{TM}}(n)x^n.\n$$\n\n证明对每个整数 $m\\ge 2$，$A_m(x)$ 超越于 $\\mathbb{Q}(x)$，并证明 $B_2(x)$ 和 $S_{\\mathrm{TM}}(x)$ 也分别超越于 $\\mathbb{Q}(x)$。",
+          "title": "Yubo Ding 的指示型与 Thue–Morse 耦合型 Stern 序列生成函数的超越性",
+          "value": "确定指示型 Stern 序列全族及另外两条指定序列的生成函数分别在有理函数域上的代数性质。"
+        }
+      }
+    }
+  }
 }
