@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each sequence $u$ takes values in the nonnegative integers and is initialized by $u(0)=0$ and $u(1)=1$. For every integer $n\\ge 1$, the sequences satisfy the following recurrences.",
+      "id": "initial-values-and-index-domain",
+      "lean_fragment": "let initial (u : ℕ → ℕ) : Prop := u 0 = 0 ∧ u 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_m(x)=\\sum_{n\\ge 0}a_m(n)x^n,\\qquad\nB_2(x)=\\sum_{n\\ge 0}b_2(n)x^n,\\qquad\nS_{\\mathrm{TM}}(x)=\\sum_{n\\ge 0}s_{\\mathrm{TM}}(n)x^n.",
+      "id": "ordinary-generating-series",
+      "lean_fragment": "let series : PowerSeries ℚ := PowerSeries.mk (fun n => (u n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each series is taken in $\\mathbb{Q}[[x]]$. For each of the indicated series $F(x)$, the assertion is that every nonzero polynomial $P(x,y)\\in\\mathbb{Q}[x,y]$ gives $P(x,F(x))\\ne 0$ in $\\mathbb{Q}[[x]]$. Clearing denominators makes this equivalent to transcendence over $\\mathbb{Q}(x)$ in the formal Laurent series field $\\mathbb{Q}((x))$.",
+      "id": "nonzero-polynomial-evaluation",
+      "lean_fragment": "let coefficients : Polynomial ℚ →ₐ[ℚ] PowerSeries ℚ :=\n      Polynomial.aeval (PowerSeries.X : PowerSeries ℚ)\n    ∀ p : Polynomial (Polynomial ℚ),\n      p ≠ 0 → Polynomial.eval₂ coefficients.toRingHom series p ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_m(2n)&=a_m(n),&\na_m(2n+1)&=a_m(n)+a_m\\!\\left(n+\\mathbf{1}_{m\\nmid a_m(n)}\\right),\\\\",
+      "id": "indicator-stern-family",
+      "lean_fragment": "(∀ (m : ℕ), 2 ≤ m → ∀ a : ℕ → ℕ,\n    initial a →\n    (∀ n : ℕ, 1 ≤ n →\n      a (2 * n) = a n ∧\n      a (2 * n + 1) = a n + a (n + (if m ∣ a n then 0 else 1))) →\n    transcendentalSeries a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_2(2n)&=b_2(n),&\nb_2(2n+1)&=b_2(n)+b_2\\!\\left(n+1-(b_2(n)\\bmod 2)\\right),\\\\",
+      "id": "dual-mod-two-stern-series",
+      "lean_fragment": "(∀ b : ℕ → ℕ,\n    initial b →\n    (∀ n : ℕ, 1 ≤ n →\n      b (2 * n) = b n ∧\n      b (2 * n + 1) = b n + b (n + (1 - b n % 2))) →\n    transcendentalSeries b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s_{\\mathrm{TM}}(2n)&=s_{\\mathrm{TM}}(n),&\ns_{\\mathrm{TM}}(2n+1)&=s_{\\mathrm{TM}}(n)+2s_{\\mathrm{TM}}\\!\\left(n+(s_{\\mathrm{TM}}(n)\\bmod 2)\\right)+1 .",
+      "id": "thue-morse-coupled-stern-series",
+      "lean_fragment": "(∀ s : ℕ → ℕ,\n    initial s →\n    (∀ n : ℕ, 1 ≤ n →\n      s (2 * n) = s n ∧\n      s (2 * n + 1) = s n + 2 * s (n + s n % 2) + 1) →\n    transcendentalSeries s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f0de2a7d9c3c609012939458b4534f12564d89ce",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for individual transcendence over the rational function field for the indicator Stern sequence at every modulus of at least two and for both fixed companion sequences.",
+      "credit": "Yubo Ding defined the sequences and posed the transcendence question in his preprint on the structure and boundaries of meta-automatic and meta-regular sequences.",
+      "motivation": "The algebraic status of these generating functions is one of the questions Ding raises after establishing regularity and growth results for Stern type sequences with modular feedback.",
+      "statement": "For each integer $m\\ge 2$, let $a_m$ be the indicator Stern sequence. Let $b_2$ be the dual mod-two Stern sequence and $s_{\\mathrm{TM}}$ the Thue–Morse-coupled Stern sequence. Use the recurrences below to define their ordinary generating functions.\n\n$$\nA_m(x)=\\sum_{n\\ge 0}a_m(n)x^n,\\qquad\nB_2(x)=\\sum_{n\\ge 0}b_2(n)x^n,\\qquad\nS_{\\mathrm{TM}}(x)=\\sum_{n\\ge 0}s_{\\mathrm{TM}}(n)x^n.\n$$\n\nEstablish that $A_m(x)$ for every integer $m\\ge 2$, $B_2(x)$, and $S_{\\mathrm{TM}}(x)$ are each transcendental over $\\mathbb{Q}(x)$.",
+      "title": "Transcendence of Ding’s indicator and Thue–Morse-coupled Stern generating functions"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明每个至少为二的整数模数下的指示型 Stern 序列，以及两条指定伴随序列的生成函数均各自超越于有理函数域。",
+      "credit": "Yubo Ding 在关于元自动与元正则序列的结构和边界的预印本中定义了这些序列，并提出生成函数的超越性问题。",
+      "motivation": "Yubo Ding 在研究带模反馈的 Stern 型序列的正则性和增长率后，进一步提出了这些序列生成函数的代数性质问题。",
+      "statement": "对每个整数 $m\\ge 2$，令 $a_m$ 为指示型 Stern 序列。令 $b_2$ 为模二对偶 Stern 序列，$s_{\\mathrm{TM}}$ 为 Thue–Morse 耦合 Stern 序列。按下列递推式定义它们的普通生成函数。\n\n$$\nA_m(x)=\\sum_{n\\ge 0}a_m(n)x^n,\\qquad\nB_2(x)=\\sum_{n\\ge 0}b_2(n)x^n,\\qquad\nS_{\\mathrm{TM}}(x)=\\sum_{n\\ge 0}s_{\\mathrm{TM}}(n)x^n.\n$$\n\n证明对每个整数 $m\\ge 2$，$A_m(x)$ 超越于 $\\mathbb{Q}(x)$，并证明 $B_2(x)$ 和 $S_{\\mathrm{TM}}(x)$ 也分别超越于 $\\mathbb{Q}(x)$。",
+      "title": "Yubo Ding 的指示型与 Thue–Morse 耦合型 Stern 序列生成函数的超越性"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082358-66B1-DingSternGeneratingFunctionsAreTranscendental",
+  "review_scope": {
+    "boundary_cases": "Indices zero and one are fixed by initialization. Recurrences apply starting at half index one. The parity offsets take the values zero and one, and the indicator family includes modulus two.",
+    "correspondence": {
+      "conclusion": "Each designated ordinary generating function is individually transcendental over the field of rational functions with rational coefficients.",
+      "correspondence": "The Lean conjunction treats three sequence obligations. It casts terms to rational coefficients and evaluates each nonzero bivariate rational polynomial at the formal variable and the designated generating series.",
+      "definitions": "Equation Ten dot One defines the indicator family. Equations Eleven dot Two and Eleven dot Three define the dual mod-two and Thue–Morse-coupled sequences.",
+      "hypotheses": "The sequences have nonnegative integer values, the prescribed zero and one initial values, and the stated even and odd recurrences at every positive half index.",
+      "reviewer": "site-review-gaBdPSJOb8y_GPAPWBI33cP4lPfEHNr1fZ0GiEb0oP0",
+      "scope": "The frozen proposition covers the transcendence clause of Question Five. The same question separately asks for minimal Mahler equations and algebraic independence relative to the classical Stern generating function.",
+      "source_statement": "In Section Thirteen, Question Five, on page forty-two, Ding requests transcendence over the rational function field for the indicator family and the two specified companion generating functions."
+    },
+    "dependencies": "The target imports Mathlib and uses its standard natural number, rational number, polynomial and formal power series definitions. The original paper determines the recurrences and the requested transcendence.",
+    "domains": "Moduli are integers of at least two, represented naturally in Lean. Indices and original sequence values are nonnegative integers. The generating series and polynomial tests use rational coefficients.",
+    "nonvacuity": "At a positive half index the even rule reads the half index and the odd rule reads at most its successor. Both reads are strictly earlier than the term being defined, giving existence and uniqueness from the initial pair.",
+    "preparer": "site-publication-f0de2a7d9c3c609012939458b4534f12564d89ce",
+    "reviewer": "site-review-gaBdPSJOb8y_GPAPWBI33cP4lPfEHNr1fZ0GiEb0oP0",
+    "source_sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1",
+    "target_digest": "b5a84b76ea3db7e453e4b20bb74025322b07657fdc2139f3dd318a7721ef339e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yubo Ding"
+    ],
+    "locator": "Section Thirteen, Question Five, the transcendence clause on page forty-two. 第十三节第四十二页，第五问的超越性子问。",
+    "path": "README.md",
+    "prior_credit": "Yubo Ding defined these Stern-type sequences and posed the transcendence question in the cited preprint. Yubo Ding 在所引预印本中定义了这些 Stern 型序列，并提出了超越性问题。",
+    "revision": "f0de2a7d9c3c609012939458b4534f12564d89ce",
+    "sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1"
+  },
+  "source_digest": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1",
+  "sources": {
+    "README.md": {
+      "sha256": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let initial (u : ℕ → ℕ) : Prop := u 0 = 0 ∧ u 1 = 1\n  let transcendentalSeries (u : ℕ → ℕ) : Prop :=\n    let series : PowerSeries ℚ := PowerSeries.mk (fun n => (u n : ℚ))\n    let coefficients : Polynomial ℚ →ₐ[ℚ] PowerSeries ℚ :=\n      Polynomial.aeval (PowerSeries.X : PowerSeries ℚ)\n    ∀ p : Polynomial (Polynomial ℚ),\n      p ≠ 0 → Polynomial.eval₂ coefficients.toRingHom series p ≠ 0\n  (∀ (m : ℕ), 2 ≤ m → ∀ a : ℕ → ℕ,\n    initial a →\n    (∀ n : ℕ, 1 ≤ n →\n      a (2 * n) = a n ∧\n      a (2 * n + 1) = a n + a (n + (if m ∣ a n then 0 else 1))) →\n    transcendentalSeries a) ∧\n  (∀ b : ℕ → ℕ,\n    initial b →\n    (∀ n : ℕ, 1 ≤ n →\n      b (2 * n) = b n ∧\n      b (2 * n + 1) = b n + b (n + (1 - b n % 2))) →\n    transcendentalSeries b) ∧\n  (∀ s : ℕ → ℕ,\n    initial s →\n    (∀ n : ℕ, 1 ≤ n →\n      s (2 * n) = s n ∧\n      s (2 * n + 1) = s n + 2 * s (n + s n % 2) + 1) →\n    transcendentalSeries s)\n",
+    "state": "preparing",
+    "target_digest": "b5a84b76ea3db7e453e4b20bb74025322b07657fdc2139f3dd318a7721ef339e"
+  },
+  "target_id": "proposition"
+}

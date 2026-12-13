@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one are prescribed separately. The first even and odd indices determined by the recurrences are two and three.",
+      "clause": "initial-values-and-index-domain",
+      "conclusion": "These starting conditions identify the intended coefficient sequence in each transcendence assertion.",
+      "definitions": "The shared initial predicate fixes the term of index zero to zero and the term of index one to one.",
+      "dependencies": "Equation Ten dot One and the opening of Section Eleven specify the initialization and the positivity of the half index.",
+      "hypotheses": "Each branch requires both initial values together with its own even and odd equations at positive half indices.",
+      "nonvacuity": "Each right hand index is strictly smaller than the index being defined, so the initial pair extends uniquely in every branch.",
+      "quantifiers": "Each branch ranges over sequences of natural numbers and imposes its recurrence at every positive natural half index.",
+      "scope_and_credit": "Ding supplies the same initial values for the indicator family and the two specified companion sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is zero and the coefficient of degree one is one in each of the series.",
+      "clause": "ordinary-generating-series",
+      "conclusion": "The shared construction gives exactly the three ordinary generating series named in the manuscript.",
+      "definitions": "The formal power series constructor uses the rational cast of the sequence value as the coefficient at each index.",
+      "dependencies": "Ding names the three generating functions in Question Five. The frozen manuscript spells out their ordinary coefficient convention.",
+      "hypotheses": "Each input sequence satisfies the initialization and the recurrence for its branch of the target.",
+      "nonvacuity": "A rational coefficient is specified at every natural index, which defines a formal series without an analytic convergence assumption.",
+      "quantifiers": "Every nonnegative index contributes its corresponding term to the coefficient of the matching power of the formal variable.",
+      "scope_and_credit": "The manuscript introduces names for the ordinary generating functions of the three sequence types selected by Ding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero test excludes the zero polynomial. Rational polynomials embed in formal Laurent series, so nonzero denominators stay nonzero.",
+      "clause": "nonzero-polynomial-evaluation",
+      "conclusion": "Every such evaluation is nonzero. Clearing coefficient denominators in the formal Laurent series field gives the equivalent transcendence condition over the rational function field.",
+      "definitions": "The coefficient homomorphism substitutes the formal variable for the inner polynomial variable. Evaluation substitutes the designated series for the outer variable.",
+      "dependencies": "The test uses the polynomial and formal power series operations imported from Mathlib and the standard formal Laurent series field interpretation.",
+      "hypotheses": "The relation under consideration has a nonzero polynomial and uses the rational coefficient field specified in the manuscript.",
+      "nonvacuity": "There are nonzero polynomials in the quantified type. Multiplication by a nonzero common denominator preserves a nonzero relation polynomial.",
+      "quantifiers": "For each series, the Lean predicate ranges over every polynomial in the outer variable with rational polynomial coefficients in the inner variable.",
+      "scope_and_credit": "The polynomial test expresses the individual transcendence requested by Ding in Section Thirteen, Question Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus two is included. At a divisible term the shift is zero, and at a nondivisible term the shift is one.",
+      "clause": "indicator-stern-family",
+      "conclusion": "For every admissible modulus the ordinary generating series of the unique indicator sequence meets the nonzero polynomial evaluation test.",
+      "definitions": "At even indices the value is copied. The odd rule shifts the second read by one exactly when the modulus fails to divide the value at the half index.",
+      "dependencies": "Equation Ten dot One defines the sequence and Lemma Eight states the integer modulus range explicitly. The first Lean branch applies the shared predicate.",
+      "hypotheses": "The two initial values and both recurrences at every positive half index are exactly the rules of Equation Ten dot One.",
+      "nonvacuity": "For any admissible modulus, the odd rule reads at the half index or its successor, both strictly earlier than the odd index being defined.",
+      "quantifiers": "The branch covers every integer modulus at least two and every sequence satisfying the rules for that modulus.",
+      "scope_and_credit": "Ding asks for the entire indicator Stern family in the transcendence clause of Question Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only remainders are zero and one, so natural subtraction represents the exact difference in the paper.",
+      "clause": "dual-mod-two-stern-series",
+      "conclusion": "The ordinary series of the fixed dual mod-two Stern sequence meets the nonzero polynomial evaluation test.",
+      "definitions": "The even rule copies the half-index term. In the odd rule the offset is one minus its parity, so an even value selects the successor.",
+      "dependencies": "The opening of Section Eleven and Equation Eleven dot Two fix the sequence. The second Lean branch applies the shared predicate.",
+      "hypotheses": "The branch requires the shared initial values and both equations from Equation Eleven dot Two.",
+      "nonvacuity": "Starting from zero and one, the even rule and both parity branches of the odd rule read only previously defined indices.",
+      "quantifiers": "The branch fixes modulus two and quantifies over sequences satisfying both recurrences at every positive natural half index.",
+      "scope_and_credit": "Ding explicitly names the dual mod-two sequence in Question Five. Question Four uses that modulus within its rank family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either parity gives a strictly earlier read. The coefficient two and the final constant one are both retained in the odd rule.",
+      "clause": "thue-morse-coupled-stern-series",
+      "conclusion": "The ordinary generating series of the Thue–Morse-coupled Stern sequence meets the nonzero polynomial evaluation test.",
+      "definitions": "The even term is copied. The odd term adds twice the term at the half index shifted by the parity of the half-index value, and then adds one.",
+      "dependencies": "The opening of Section Eleven gives the initialization and Equation Eleven dot Three gives the recurrence. The third Lean branch applies the shared predicate.",
+      "hypotheses": "The two shared initial values and Equation Eleven dot Three are imposed jointly on the natural-valued sequence.",
+      "nonvacuity": "The parity is computed from an existing term and determines a previously defined argument, so recursion gives exactly one sequence.",
+      "quantifiers": "The branch ranges over sequences satisfying the fixed recurrence at every positive natural half index.",
+      "scope_and_credit": "Ding names this sequence as the third object in the transcendence clause in Section Thirteen, Question Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "86349db48a25e27e261e41f9eeb7e0a813b827431a2a282a65dc930e9c716e43",
+  "repository": "lean4human/L4H-20261213-082358-66B1-DingSternGeneratingFunctionsAreTranscendental",
+  "reviewer_operation": "site-review-gaBdPSJOb8y_GPAPWBI33cP4lPfEHNr1fZ0GiEb0oP0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page forty-two of Ding’s preprint explicitly requests transcendence for the generating functions of the indicator Stern family, the dual mod-two Stern sequence and the Thue–Morse-coupled Stern sequence. The checked recurrences and initial conditions identify exactly these series. The frozen conjunction covers every admissible indicator modulus and both fixed series individually over the rational function field. The two other requests in Question Five concern minimal functional equations and algebraic independence relative to Stern’s generating function. Question Four concerns a distinct kernel rank law.",
+  "source_digest": "57fbeda5ae20a49b574f9b26fa8bcbbb68ba99db46c3bf2e36df6ec194d54cc1",
+  "target_id": "proposition"
+}
